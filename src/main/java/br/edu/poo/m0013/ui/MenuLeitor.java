@@ -99,7 +99,7 @@ public class MenuLeitor {
                     + endereco.getBairro() + " - " + endereco.getLocalidade()
                     + "/" + endereco.getUf());
         } catch (IOException e) {
-            System.out.println("[!] Não foi possível consultar o ViaCEP: " + e.getMessage());
+            System.out.println("[!] Não foi possível consultar o ViaCEP (sem internet ou serviço fora do ar).");
             System.out.println("    Você pode informar o CEP depois, em \"Atualizar leitor\" (opção 3).");
         }
     }
