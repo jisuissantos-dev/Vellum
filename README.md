@@ -19,7 +19,6 @@ Autora: Maria de Jesus Silva dos Santos
 - [Padrões de projeto](#padrões-de-projeto)
 - [Assuntos de POO aplicados no projeto](#assuntos-de-poo-aplicados-no-projeto)
 - [Problemas comuns](#problemas-comuns)
-
 ## Sobre o projeto
 
 O Vellum é uma biblioteca digital fictícia de manhwas, com tema de fantasia/RPG, executada no terminal. Leitores se registram na guilda, manhwas são cadastrados no acervo e cada leitor pode guardar seus manhwas favoritos.
@@ -32,27 +31,23 @@ O Vellum é uma biblioteca digital fictícia de manhwas, com tema de fantasia/RP
 - Consulta de endereço pelo CEP usando a API pública **ViaCEP**.
 - Menu interativo com `Scanner` e validação das entradas.
 - Backup do acervo de manhwas em arquivo, usando serialização.
-
 ## Tecnologias
 
 - Java 21
 - Maven (com Maven Wrapper incluído: não é preciso instalar o Maven)
 - MySQL 8 (acesso via JDBC)
-
-Dependências declaradas no `pom.xml` (o Maven baixa tudo automaticamente):
+  Dependências declaradas no `pom.xml` (o Maven baixa tudo automaticamente):
 
 - `mysql-connector-j` 8.4.0 (conexão com o MySQL)
 - `dotenv-java` 3.0.0 (leitura do arquivo `.env`)
 - `gson` 2.10.1 (leitura da resposta JSON do ViaCEP)
-
 ## Requisitos
 
-1. **JDK 21.** Confira com `java -version`.
+1. **JDK 21** (o JDK completo, não apenas o JRE). Confira com `java -version` e `javac -version`.
 2. **MySQL 8 ligado** na porta `3306`. Por padrão o projeto usa o usuário `root` **sem senha**; se o seu MySQL for diferente, veja "Configuração (arquivo .env)".
 3. **Conexão com a internet** (download das dependências na primeira execução e consulta de CEP).
 4. **Git** (opcional): você também pode baixar o repositório em ZIP pelo GitHub.
-
-Instalação por sistema:
+   Instalação por sistema:
 
 | Sistema | JDK 21 | MySQL 8 |
 |---|---|---|
@@ -100,23 +95,20 @@ sh ./mvnw -q compile exec:java "-Dexec.mainClass=br.edu.poo.m0013.Main"
 ### IntelliJ IDEA (qualquer sistema)
 
 1. Abra a pasta do projeto e aguarde o Maven baixar as dependências.
-2. Na raiz do projeto, copie o arquivo `.env.example` e renomeie a cópia para `.env`.
-3. Execute a classe `br.edu.poo.m0013.Main`.
-
-Os scripts `executar.bat` e `executar.sh` criam o `.env` automaticamente, caso ele ainda não exista. Na primeira execução o Maven baixa as dependências, então pode demorar um pouco.
+2. Execute a classe `br.edu.poo.m0013.Main`.
+   Os scripts `executar.bat` e `executar.sh` criam o `.env` automaticamente, caso ele ainda não exista. O `.env` é opcional: sem ele, o programa usa os valores padrão (MySQL local, usuário `root` sem senha). Na primeira execução o Maven baixa as dependências, então pode demorar um pouco.
 
 Em todos os casos não é necessário criar o banco ou as tabelas: ao iniciar, o programa cria o banco `vellum` e as tabelas `leitor`, `manhwa` e `favorito`, caso ainda não existam.
 
 ## Configuração (arquivo .env)
 
-As configurações ficam no arquivo `.env`, na raiz do projeto. Ele **não acompanha o repositório**: o que acompanha é o `.env.example`, com os valores padrão. Os scripts de execução criam o `.env` a partir dele; se você executar pelo IntelliJ, copie o arquivo manualmente (veja "Como executar").
+As configurações ficam no arquivo `.env`, na raiz do projeto. Ele **não acompanha o repositório**: o que acompanha é o `.env.example`, com os valores padrão. Os scripts de execução criam o `.env` a partir dele. **O arquivo é opcional**: se ele não existir, o programa usa os mesmos valores do `.env.example`. Só é preciso criá-lo (copiando o `.env.example` e renomeando a cópia para `.env`) se o seu MySQL usar outro usuário ou tiver senha.
 
 - `DB_URL`: endereço do banco de dados (MySQL local, porta `3306`, banco `vellum`).
 - `DB_USER`: usuário do MySQL (padrão: `root`).
 - `DB_PASSWORD`: senha do MySQL (padrão: vazia).
 - `API_VIACEP_URL`: endereço base da API ViaCEP.
-
-Se o MySQL da sua máquina usar outro usuário ou tiver senha (o caso de muitas instalações novas), ajuste `DB_USER` e `DB_PASSWORD` no `.env`.
+  Se o MySQL da sua máquina usar outro usuário ou tiver senha (o caso de muitas instalações novas), ajuste `DB_USER` e `DB_PASSWORD` no `.env`.
 
 **Importante:** o `.env` contém configurações locais e não é enviado ao repositório público (está no `.gitignore`).
 
@@ -129,15 +121,13 @@ O menu tem 13 opções, divididas em quatro áreas, mais a opção de sair:
 - **Grimório de Favoritos (9 a 11):** favoritar um manhwa para um leitor, ver os favoritos de um leitor e remover um favorito.
 - **Backup do Acervo (12 e 13):** salva todos os manhwas em um arquivo (`backup_manhwas.dat`, criado na pasta do projeto) e depois lê esse arquivo e mostra o conteúdo.
 - **0:** sair.
-
-Observações:
+  Observações:
 
 - O e-mail do leitor é único: não é possível cadastrar dois leitores com o mesmo e-mail.
 - Remover um leitor remove também os favoritos dele, e remover um manhwa o retira dos favoritos de todos os leitores.
 - Cidades pequenas têm CEP único, então a consulta pode retornar só a cidade e a UF, sem rua e bairro.
 - Os IDs são gerados pelo MySQL (`AUTO_INCREMENT`) e não são reaproveitados depois de uma remoção.
 - O backup é uma cópia dos manhwas em arquivo: ele não altera o banco e não restaura dados, apenas guarda e mostra o que estava salvo no momento da opção 12.
-
 ## Estrutura do projeto
 
 Pacote raiz: `br.edu.poo.m0013`
@@ -147,7 +137,7 @@ Vellum/
 ├── pom.xml                      dependências e configuração do Maven
 ├── mvnw, mvnw.cmd, .mvn/        Maven Wrapper (não exige Maven instalado)
 ├── executar.sh, executar.bat    scripts de execução (macOS/Linux e Windows)
-├── .env.example                 modelo de configuração (copie para .env)
+├── .env.example                 modelo de configuração (o .env é opcional)
 ├── .gitignore, .gitattributes
 ├── README.md
 └── src/main/java/br/edu/poo/m0013/
@@ -224,7 +214,7 @@ O banco `vellum` tem três tabelas. `leitor` e `manhwa` têm um relacionamento m
 erDiagram
     LEITOR ||--o{ FAVORITO : "tem"
     MANHWA ||--o{ FAVORITO : "aparece em"
-
+ 
     LEITOR {
         int id PK
         string nome
@@ -287,7 +277,6 @@ erDiagram
 - A chave primária é **composta** (`leitor_id` + `manhwa_id`): o mesmo leitor não favorita o mesmo manhwa duas vezes.
 - As duas chaves estrangeiras usam `ON DELETE CASCADE`: ao remover um leitor ou um manhwa, os favoritos relacionados são removidos junto.
 - As tabelas são criadas por `InicializadorBanco` com `CREATE TABLE IF NOT EXISTS`, e o banco `vellum` é criado pela própria URL de conexão.
-
 ## Validações
 
 As validações acontecem em camadas, para que um dado inválido seja barrado o mais cedo possível:
@@ -301,32 +290,27 @@ As validações acontecem em camadas, para que um dado inválido seja barrado o 
 - Status só aceita as opções `1` ou `2`.
 - Remoções pedem confirmação (`s/n`).
 - IDs inexistentes geram a mensagem "não encontrado".
-
-**2. No modelo (`Leitor` e `Manhwa`)**
+  **2. No modelo (`Leitor` e `Manhwa`)**
 
 Os métodos `set` lançam `DadoInvalidoException` quando o valor é inválido:
 
 - Leitor: nome não vazio, e-mail com `@`, CEP com 8 dígitos e UF com 2 letras.
 - Manhwa: título e autor não vazios, quantidade de capítulos maior ou igual a 0 e status não nulo.
-
-**3. Na integração com o ViaCEP (`ViaCepClient`)**
+  **3. Na integração com o ViaCEP (`ViaCepClient`)**
 
 - CEP com tamanho diferente de 8 é recusado.
 - CEP inexistente retorna uma mensagem e o leitor é salvo sem endereço.
 - Falha de rede ou da API gera uma mensagem, e o cadastro continua possível.
-
-**4. No banco de dados**
+  **4. No banco de dados**
 
 - `NOT NULL` nos campos obrigatórios, e-mail `UNIQUE`, chaves estrangeiras e chave primária composta em `favorito`.
-
-**5. Tratamento de erros (`MenuPrincipal`)**
+  **5. Tratamento de erros (`MenuPrincipal`)**
 
 Qualquer falha que chegue ao menu é tratada sem encerrar o programa:
 
 - `SQLIntegrityConstraintViolationException`: dado repetido (e-mail ou favorito) ou vínculo inexistente.
 - `SQLException`: erro de banco, com a mensagem original.
 - `IllegalArgumentException` (inclui `DadoInvalidoException`): mensagem de validação.
-
 ## Padrões de projeto
 
 ### DAO (Data Access Object)
@@ -335,12 +319,11 @@ Cada entidade tem uma classe responsável apenas pelo acesso ao banco: `LeitorDA
 
 ### Singleton
 
-A classe `Configuracao` lê o arquivo `.env` uma única vez e mantém uma única instância durante toda a execução:
+A classe `Configuracao` lê o arquivo `.env` (ou usa os valores padrão, se ele não existir) uma única vez e mantém uma única instância durante toda a execução:
 
 - o construtor é `private`;
 - `getInstancia()` cria a instância na primeira chamada e a reutiliza depois (é `synchronized`);
 - `ConexaoComBanco` e `ViaCepClient` obtêm as configurações por ela.
-
 ### Organização em camadas
 
 Não é um padrão de projeto clássico, mas guia a estrutura: a interface (`ui`) conversa com o modelo, os DAOs e a API; os DAOs usam a camada `database`; e nenhuma camada de baixo conhece a de cima.
@@ -369,9 +352,9 @@ Não é um padrão de projeto clássico, mas guia a estrutura: a interface (`ui`
 
 - **"Não foi possível preparar o banco de dados" ou "Erro no banco de dados"**: confira se o MySQL está ligado, se a porta é `3306` e se o usuário e a senha do `.env` estão corretos.
 - **`Access denied for user`**: o usuário ou a senha do `.env` não conferem com o seu MySQL. Ajuste `DB_USER` e `DB_PASSWORD`. Em algumas instalações Linux, o `root` só entra com `sudo`; nesse caso, crie um usuário para o projeto e use-o no `.env`.
-- **Erro ao iniciar mencionando o arquivo `.env`**: o arquivo `.env` não foi criado. Copie o `.env.example` na raiz do projeto e renomeie a cópia para `.env`.
 - **`'java' não é reconhecido` / `java: command not found`**: o JDK não está instalado ou não está no PATH. Instale o JDK 21 e confira com `java -version`.
 - **Erro de versão do Java (ex.: "release version 21 not supported")**: o JDK instalado é mais antigo que o 21.
+- **`No compiler is provided in this environment`**: o Java encontrado é um JRE, sem compilador. Instale o **JDK** 21 (não apenas o JRE). Se houver mais de um Java instalado, aponte a variável de ambiente `JAVA_HOME` para a pasta do JDK (sem `\bin` no fim) e abra um terminal novo.
 - **Acentos estranhos no terminal do Windows**: use o `executar.bat`, que ajusta a codificação, ou rode `chcp 65001` antes do comando.
 - **Erro ao consultar o CEP**: verifique sua conexão com a internet e se a API ViaCEP está disponível. O leitor ainda pode ser cadastrado sem CEP.
 - **"CEP não encontrado no ViaCEP"**: o CEP digitado não existe. Informe outro, ou deixe em branco e preencha depois.
